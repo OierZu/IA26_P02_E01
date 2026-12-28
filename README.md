@@ -12,11 +12,11 @@ Artificial Intelligence 2026-27 - Computer Systems Engineering - IPCA
 
 ## Project overview
 
-We analyse home loan applications with three techniques: classification, clustering and association rules. The objective is to understand which characteristics are related to the approval of a loan.
+A housing finance company has to approve or reject home loan applications. We study 614 of its past decisions with classification, clustering and association rules, to see which characteristics are related to the approval of a loan.
 
 ## Dataset
 
-[Loan Prediction Problem Dataset](https://www.kaggle.com/datasets/altruistdelhite04/loan-prediction-problem-dataset) from Kaggle. We use the training file: 614 loans and 13 columns. The class is `Loan_Status` (68.7 % approved and 31.3 % rejected).
+The data is the [Loan Prediction Problem Dataset](https://www.kaggle.com/datasets/altruistdelhite04/loan-prediction-problem-dataset) from Kaggle. We only use the training file, with 614 loans and 13 columns. The class is `Loan_Status`, and it is not balanced: 68.7 % of the loans were approved and 31.3 % rejected.
 
 ## Notebooks
 
@@ -29,9 +29,11 @@ We analyse home loan applications with three techniques: classification, cluster
 
 ## Main results
 
-* **Classification:** the best tree has only one level and uses `Credit_History`. Test accuracy is 0.810 and mean F1 is 0.725. It detects 26 of the 64 rejected loans.
-* **Clustering:** K = 3 (silhouette 0.463). The groups are applicants with one income, with two incomes and with a high income.
-* **Association rules:** a bad credit history gives a rejection with confidence 0.921 and lift 2.946.
+The credit history is what matters most. The best decision tree has only one level and uses `Credit_History`, with a test accuracy of 0.810 and a mean F1 of 0.725. It is a modest model, because it only detects 26 of the 64 rejected loans.
+
+The association rules point to the same attribute: a bad credit history gives a rejection with confidence 0.921 and lift 2.946.
+
+K-Means works best with K = 3, although the silhouette (0.463) shows that the groups are not completely separated. They are applicants with one income, with two incomes and with a high income.
 
 ## How to run
 
@@ -41,4 +43,4 @@ cd notebooks
 jupyter notebook
 ```
 
-Open each notebook and run all the cells. They are independent and load the data from `../data/loan_train.csv`. We used Python 3.14.
+The notebooks are independent, so they can be opened in any order. Run all the cells in each one. The data is loaded from `../data/loan_train.csv`, and we used Python 3.14.

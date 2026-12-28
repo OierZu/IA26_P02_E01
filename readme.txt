@@ -14,7 +14,7 @@ Dataset
   Loan Prediction Problem Dataset (Kaggle)
   https://www.kaggle.com/datasets/altruistdelhite04/loan-prediction-problem-dataset
 
-  Contents
+Contents
   data/loan_train.csv              Dataset
   notebooks/01_eda.ipynb           Exploratory data analysis
   notebooks/02_classify.ipynb      Decision tree
@@ -25,4 +25,4 @@ Dataset
 How to run
   1. Install: pip install pandas numpy matplotlib jupyter
   2. Open a terminal in the notebooks/ folder: jupyter notebook
-  3. Open each notebook and run all cells. They load the data with a relative path (../data).
+  3. Open each notebook and run all cells. The data is loaded with a relative path (../data).
